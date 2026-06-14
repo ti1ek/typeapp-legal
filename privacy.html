@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Privacy Policy — typeApp</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1c1c1e; background: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #0f0f10; } a { color: #4ea1ff; } }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; }
+  .meta { color: #888; font-size: 14px; margin-bottom: 8px; }
+  .lead { background: rgba(127,127,127,.08); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: #0a66ff; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 14px; }
+  th, td { border: 1px solid rgba(127,127,127,.3); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(127,127,127,.1); }
+  footer { margin-top: 48px; font-size: 13px; color: #888; border-top: 1px solid rgba(127,127,127,.2); padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">App: <strong>typeApp</strong> &middot; Data controller: <strong>Tilek Koszhanov</strong> (individual developer)<br>
+Last updated: <strong>14 June 2026</strong></p>
+
+<p class="lead">typeApp is built to be private. We do not require an account, we do not sell your data, and we do not include advertising, analytics SDKs, or tracking. This policy explains exactly what data the App processes, why, and who it is shared with. It applies to the typeApp app and its keyboard extension.</p>
+
+<h2>1. Who we are</h2>
+<p>The App is provided by Tilek Koszhanov, an individual developer ("we", "us"). For any privacy question or request, contact <a href="mailto:koszhanov.tilek@icloud.com">koszhanov.tilek@icloud.com</a>.</p>
+
+<h2>2. What we process, and why</h2>
+<table>
+  <tr><th>Data</th><th>Purpose</th><th>Stored by us?</th></tr>
+  <tr>
+    <td><strong>Text you submit for processing</strong> (the content of the field you choose to rephrase, correct, translate or use, plus optional tone/target-language)</td>
+    <td>To generate the AI result you requested</td>
+    <td><strong>No</strong> — processed in transit only, not retained on our servers</td>
+  </tr>
+  <tr>
+    <td><strong>Anonymous device identifier</strong> (a random ID generated on your device, not Apple's advertising ID and not linked to your identity)</td>
+    <td>To enforce a fair daily usage limit and prevent abuse</td>
+    <td>Yes — a per-day request counter, automatically expiring (about 24 hours)</td>
+  </tr>
+  <tr>
+    <td><strong>Subscription identifier</strong> (a RevenueCat app user ID)</td>
+    <td>To verify that AI Features are unlocked by an active subscription</td>
+    <td>Yes — a short-lived cached subscription status (about 24 hours)</td>
+  </tr>
+  <tr>
+    <td><strong>App settings</strong> (your chosen tones, languages, consent state, subscription status)</td>
+    <td>To make the App work the way you set it up</td>
+    <td>Stored <strong>only on your device</strong> (and synced to your keyboard via an App Group); not uploaded to us</td>
+  </tr>
+</table>
+<p>We do <strong>not</strong> create user accounts, and we do not collect your name, email, contacts, photos, precise location, or browsing history through the App.</p>
+
+<h2>3. How the keyboard handles your typing</h2>
+<p>The keyboard accesses the text in the field you are editing <strong>only</strong> when you actively trigger an AI Feature, and only to provide that feature. It does <strong>not</strong> log your keystrokes, does <strong>not</strong> build a typing history, and does <strong>not</strong> transmit anything in the background. Text leaves your device only at the moment you ask for an AI result.</p>
+
+<h2>4. How AI processing works (data flow)</h2>
+<p>When you use an AI Feature, the relevant text is sent over an encrypted (HTTPS) connection to <strong>our processing service</strong> (a serverless function hosted on Vercel). Our service builds the request and forwards your text to a <strong>third-party AI provider</strong> (currently <strong>OpenAI</strong> or <strong>Google</strong>), which generates the result and returns it. Your text passes through our service to produce the result and is <strong>not stored</strong> by us afterwards.</p>
+<p>The AI providers process your text under their own API terms and privacy/data-usage policies. As of the date above, OpenAI states that data submitted via its API is not used to train its models by default, and Google applies its API data-use terms. We do not control these third parties; please review:</p>
+<ul>
+  <li>OpenAI: <a href="https://openai.com/policies/privacy-policy/">openai.com/policies/privacy-policy</a> and its API data-usage policy</li>
+  <li>Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+</ul>
+
+<h2>5. "Allow Full Access" permission</h2>
+<p>iOS requires the keyboard's "Allow Full Access" setting for it to use the network. typeApp uses Full Access <strong>solely</strong> to (a) send text to the AI service when you request a result, and (b) share your settings and subscription status with the main app. Without Full Access, AI Features cannot work.</p>
+
+<h2>6. Subscriptions and payments</h2>
+<p>Purchases are processed by <strong>Apple</strong>; we never receive your card or payment details. Subscription status is managed through <strong>RevenueCat</strong>, which processes the subscription identifier described above to tell the App whether your subscription is active. See <a href="https://www.revenuecat.com/privacy/">RevenueCat's privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+
+<h2>7. Who we share data with</h2>
+<p>We share data only with the service providers needed to run the App: the AI providers (OpenAI, Google) for generating results; Vercel as our hosting/processing infrastructure; Upstash/Redis for the usage counter and subscription cache; and Apple and RevenueCat for subscriptions. We do <strong>not sell</strong> personal data and do not share it for advertising. We may disclose data if required by law or to protect our rights.</p>
+
+<h2>8. International transfers</h2>
+<p>Our providers may process data on servers located outside your country, including the United States. Where required, such transfers rely on appropriate safeguards (for example, the providers' standard contractual clauses).</p>
+
+<h2>9. Retention</h2>
+<p>We do not retain the text you submit. The daily usage counter and the cached subscription status are short-lived and expire automatically (about 24 hours). Settings remain on your device until you change them or delete the App.</p>
+
+<h2>10. Legal bases (EEA/UK users)</h2>
+<p>Where the GDPR or UK GDPR applies, we process data to <strong>perform our contract</strong> with you (providing the AI Features and managing subscriptions), based on your <strong>consent</strong> for AI processing (which you give in the App and can withdraw by not using AI Features or by disabling them), and based on our <strong>legitimate interests</strong> in preventing abuse and keeping the service reliable.</p>
+
+<h2>11. Your rights</h2>
+<p>Depending on where you live, you may have rights to access, correct, delete, or restrict processing of your personal data, to object, to portability, and to lodge a complaint with a supervisory authority. Because we do not maintain accounts and do not retain your text, most data is held only on your device and can be removed by deleting the App. For other requests, contact us at the email above and we will respond as required by law. California residents: we do not "sell" or "share" personal information as defined by the CCPA/CPRA.</p>
+
+<h2>12. Security</h2>
+<p>Data in transit is protected with encryption (HTTPS/TLS), provider API keys are kept on our server and are never shipped in the App, and we minimise what we collect and store. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
+
+<h2>13. Children</h2>
+<p>The App is not directed to children under 13 (or the higher minimum age in your country), and we do not knowingly collect data from them. If you believe a child has provided us data, contact us and we will delete it.</p>
+
+<h2>14. Changes to this policy</h2>
+<p>We may update this policy from time to time. The "Last updated" date reflects the current version, and material changes will be shown in the App or on this page.</p>
+
+<h2>15. Contact</h2>
+<p>Tilek Koszhanov — <a href="mailto:koszhanov.tilek@icloud.com">koszhanov.tilek@icloud.com</a></p>
+
+<footer>
+  <p><a href="terms.html">Terms of Use</a> &middot; <a href="index.html">Home</a></p>
+  <p>&copy; 2026 Tilek Koszhanov. typeApp.</p>
+</footer>
+
+</body>
+</html>
